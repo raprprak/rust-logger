@@ -1,0 +1,13 @@
+target/
+Cargo.lock
+*.so
+*.dylib
+*.dll
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+
+
+

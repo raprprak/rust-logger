@@ -1,0 +1,54 @@
+[project]
+name = "rotoger"
+version = "0.1.1"
+description = "High-performance async and sync logging with rotating file support and optional Rust acceleration"
+readme = "README.md"
+authors = [
+    { name = "grillazz", email = "jakub.miazek.py@gmail.com" }
+]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["logging", "async", "rotation", "structured", "json", "performance"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Rust",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Logging",
+]
+dependencies = [
+    "aiofiles>=24.1.0",
+    "attrs>=25.3.0",
+    "orjson>=3.11.4",
+    "structlog>=25.5.0",
+    "whenever>=0.9.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "aioconsole>=0.6.2",
+    "maturin>=1.10.2",
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+rust = [
+    "rotoger-rs>=0.1.0",
+]
+
+[project.scripts]
+rotoger = "rotoger:main"
+
+[build-system]
+# Use uv_build for Python package
+# Rust extension is built separately using maturin (see build_package.sh)
+requires = ["uv_build>=0.8.3,<0.9.0"]
+build-backend = "uv_build"
